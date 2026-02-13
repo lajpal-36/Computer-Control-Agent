@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Control Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <div class="container">
+        <h1 class="title">
+            <span class="letter">C</span>
+            <span class="letter">o</span>
+            <span class="letter">n</span>
+            <span class="letter">t</span>
+            <span class="letter">r</span>
+            <span class="letter">o</span>
+            <span class="letter">l</span>
+            <span class="letter"> </span>
+            <span class="letter">A</span>
+            <span class="letter">g</span>
+            <span class="letter">e</span>
+            <span class="letter">n</span>
+            <span class="letter">t</span>
+        </h1>
+        
+        <p class="subtitle">AI-Powered Computer Automation</p>
+        
+        <div class="feature-buttons">
+            <div class="dropdown">
+                <button class="feature-btn" onclick="toggleDropdown('social')">📱 Social Media</button>
+                <div id="social" class="dropdown-content">
+                    <a onclick="executeCommand('open whatsapp')">WhatsApp - Open Web</a>
+                    <a onclick="openPopup('tiktok')">TikTok - Search</a>
+                    <a onclick="openPopup('instagram')">Instagram - Search</a>
+                    <a onclick="openPopup('linkedin')">LinkedIn - Search</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="feature-btn" onclick="toggleDropdown('apps')">💻 Applications</button>
+                <div id="apps" class="dropdown-content">
+                    <a onclick="executeDirectCommand('open calculator')">Calculator</a>
+                    <a onclick="executeDirectCommand('open notepad')">Notepad</a>
+                    <a onclick="executeDirectCommand('open paint')">Paint</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="feature-btn" onclick="toggleDropdown('web')">🌐 Web Search</button>
+                <div id="web" class="dropdown-content">
+                    <a onclick="openPopup('search')">Web Search</a>
+                    <a onclick="openPopup('youtube')">YouTube Search</a>
+                    <a onclick="openPopup('website')">Open Website</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="feature-btn" onclick="toggleDropdown('automation')">⚡ Automation</button>
+                <div id="automation" class="dropdown-content">
+                    <a onclick="executeDirectCommand('screenshot')">Take Screenshot</a>
+                </div>
+            </div>
+        </div>
+        
+        <div id="resultFrame" class="result-frame"></div>
+    </div>
+    
+    <!-- Popup Modal -->
+    <div id="popup" class="popup-modal">
+        <div class="popup-content">
+            <span class="close-popup" onclick="closePopup()">&times;</span>
+            <h2 id="popupTitle"></h2>
+            <div id="popupBody"></div>
+            <button class="popup-btn" onclick="executePopupCommand()">Execute</button>
+        </div>
+    </div>
+    
+    <div class="chatbot-btn" onclick="toggleChat()">💬</div>
+    
+    <div class="chatbot-popup" id="chatbotPopup">
+        <div class="chatbot-header">
+            <span>🤖 Assistant</span>
+            <button onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me..." onkeypress="handleChatEnter(event)" />
+            <button onclick="sendChat()">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

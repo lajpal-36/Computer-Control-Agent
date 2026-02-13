@@ -1,0 +1,4 @@
+pyautogui>=0.9.54
+pywhatkit>=5.4
+flask>=2.3.0
+flask-cors>=4.0.0
